@@ -1,0 +1,11 @@
+services:
+  zamundarip:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./zamunda_archive.db:/app/zamunda_archive.db:ro
+    environment:
+      - ZAMUNDA_HOST=0.0.0.0
+      - ZAMUNDA_PORT=8000
+    restart: unless-stopped

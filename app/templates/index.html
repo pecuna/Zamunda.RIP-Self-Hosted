@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <title>Zamunda.RIP</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no"> 
+	<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🍌 Zamunda<span>RIP</span></h1>
+        <p style="color: #666;">Твоят вечен архив</p>
+        
+        <div class="footer-links">
+			<a href="https://bayflix.to" target="_blank">Bayflix</a> | <a href="https://discord.gg/bayflix" target="_blank">Discord</a> | <a href="#" onclick="openDonationModal(); return false;">Подкрепи</a> | <a href="https://irc.bayflix.to/" target="_blank">IRC</a>
+		</div>
+        
+        <div class="stats-bar" id="stats-bar" style="display: none;">
+            <div class="stat-item" data-label="Общо банани">
+                <img src="/static/bananas.png" alt="Общ брой торенти в Zamunda архива">
+                <div class="stat-text">
+                    <span class="stat-label">Общо банани</span>
+                    <span class="stat-count" id="stat-total">...</span>
+                </div>
+            </div>
+            
+            <div class="stat-item" data-label="Zamunda">
+                <img src="/static/zamunda.png" alt="Zamunda.NET Торенти">
+                <div class="stat-text">
+                    <span class="stat-label">Zamunda</span>
+                    <span class="stat-count" id="stat-zamunda">...</span>
+                </div>
+            </div>
+
+            <div class="stat-item" data-label="ArenaBG">
+                <img src="/static/arenabg.png" alt="ArenaBG.com Торенти">
+                <div class="stat-text">
+                    <span class="stat-label">ArenaBG</span>
+                    <span class="stat-count" id="stat-arena">...</span>
+                </div>
+            </div>
+
+            <div class="stat-item" data-label="Zelka">
+                <img src="/static/zelka.png" alt="Zelka.org Торенти">
+                <div class="stat-text">
+                    <span class="stat-label">Zelka</span>
+                    <span class="stat-count" id="stat-zelka">...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <input type="text" id="search-bar" class="search-box" placeholder="Потърси нещо вкусно..." oninput="triggerSearch()" autocorrect="off" autocapitalize="off">
+
+    <div class="filter-buttons">
+        <button id="btn-bgaudio" class="filter-btn" onclick="toggleFilter('bgaudio')">
+            <img src="/static/bgaudio.png" class="bg-icon" alt="Торенти с БГ Аудио"> с българско аудио
+        </button>
+        <button id="btn-bgmovies" class="filter-btn" onclick="toggleFilter('bgmovies')">
+            <img src="/static/bg.png" class="bg-icon" alt="Български филми"> български филми
+        </button>
+        <button id="btn-bgarena" class="filter-btn" onclick="toggleFilter('bgarena')">
+            <img src="/static/arenabg.png" class="bg-icon" alt="БГ Аудио от АренаБГ"> българско аудио от Arena
+        </button>
+        <button id="btn-zelka" class="filter-btn" onclick="toggleFilter('zelka')">
+            <img src="/static/zelka.png" class="bg-icon" alt="Zelka Видеотека"> видеотека от Zelka
+        </button>
+    </div>
+
+    <div id="results-container">
+        <div class="empty-state">Обелете банана, като напишете име или изберете филтър...</div>
+    </div>
+    <div id="loading">Зареждане на архива на Zamunda, ArenaBG и Zelka...</div>
+</div>
+
+<div id="donation-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeDonationModal()">&times;</span>
+        <h2><img src="/static/icecream.gif" class="save-icon" alt="Възстановяване">Подкрепи Zamunda.RIP</h2>
+        <p class="modal-desc">Помогни да запазим архива жив и достъпен за всички!</p>
+        
+        <div class="crypto-wallets">
+            <div class="crypto-item">
+                <img src="/static/bitcoin.png" alt="Bitcoin" class="crypto-icon">
+                <div class="crypto-info">
+                    <div class="crypto-name">Bitcoin (BTC)</div>
+                    <div class="crypto-address" data-qr="bitcoin:bc1qr69p0r0cejap5d797nv48lpg9yv3gdphnh6mjn">bc1qr69p0r0cejap5d797nv48lpg9yv3gdphnh6mjn</div>
+                </div>
+            </div>
+            
+            <div class="crypto-item">
+                <img src="/static/ethereum.png" alt="Ethereum" class="crypto-icon">
+                <div class="crypto-info">
+                    <div class="crypto-name">Ethereum (ETH)</div>
+                    <div class="crypto-address" data-qr="ethereum:0x71A035f5203DEEAc59aE2369c8B6D2C2Ce9F4E09">0x71A035f5203DEEAc59aE2369c8B6D2C2Ce9F4E09</div>
+                </div>
+            </div>
+            
+            <div class="crypto-item">
+                <img src="/static/monero.png" alt="Monero" class="crypto-icon">
+                <div class="crypto-info">
+                    <div class="crypto-name">Monero (XMR)</div>
+                    <div class="crypto-address" data-qr="monero:43gbUHMGovDYGAiybkd4JxVKr8yaVe8oQUjf9A419w4Feb9TQZAPdhj16b7Jto5jeo2qF18sxQcF9CMdy97WyyGzFUcyVUb">43gbUHMGovDYGAiybkd4JxVKr8yaVe8oQUjf9A419w4Feb9TQZAPdhj16b7Jto5jeo2qF18sxQcF9CMdy97WyyGzFUcyVUb</div>
+                </div>
+            </div>
+            
+            <div class="crypto-item">
+                <img src="/static/litecoin.png" alt="Litecoin" class="crypto-icon">
+                <div class="crypto-info">
+                    <div class="crypto-name">Litecoin (LTC)</div>
+                    <div class="crypto-address" data-qr="litecoin:LP9poUMfmmVyyDLkeN48FQ4v6Jrf3DwzN9">LP9poUMfmmVyyDLkeN48FQ4v6Jrf3DwzN9</div>
+                </div>
+            </div>
+            
+            <div class="crypto-item">
+                <img src="/static/tether.png" alt="USDT/USDC" class="crypto-icon">
+                <div class="crypto-info">
+                    <div class="crypto-name">USDT/USDC</div>
+                    <div class="crypto-address" data-qr="ethereum:0x71A035f5203DEEAc59aE2369c8B6D2C2Ce9F4E09">0x71A035f5203DEEAc59aE2369c8B6D2C2Ce9F4E09</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-instructions">
+            <ol>
+              <li>Как бързо и лесно? Използвайте <strong><a href="https://www.exodus.com/" target="_blank" style="color: #f1c40f; text-decoration: none;">Exodus</a></strong>, там ще намерите всичко нужно.</li>
+			  <li>Можете също така и чрез <strong><a href="https://changelly.com/" target="_blank" style="color: #f1c40f; text-decoration: none;">Changelly</a></strong>, LocalCoinSwap, Indacoin, CoinMama.</li>
+            </ol>
+        </div>
+        
+        <div class="trocador-section">
+            <p>Може да използвате и това:</p>
+            <iframe src="https://trocador.app/anonpay/?ticker_to=btc&network_to=Mainnet&address=bc1qr69p0r0cejap5d797nv48lpg9yv3gdphnh6mjn&donation=True&simple_mode=True&amount=6.4e-05&description=%D0%91%D0%B0%D0%BD%D0%B0%D0%BD&buttonbgcolor=f1c40f&textcolor=000000&bgcolor=00000000" width="310" height="350" style="border:0" scrolling="no"></iframe>
+        </div>
+        
+		<div class="thank-you-gif">
+            <img src="/static/thankyou.gif" alt="Замунда.нет">
+        </div> 
+ 
+<div id="qr-tooltip" class="qr-tooltip" style="display: none;">
+    <img id="qr-image" src="" alt="QR Code" style="width: 200px; height: 200px; display: block;">
+</div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

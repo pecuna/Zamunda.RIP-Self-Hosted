@@ -1,0 +1,23 @@
+# PyInstaller build output
+app/build/
+app/dist/
+app/__pycache__/
+*.pyc
+
+# Database files
+zamunda_archive.db
+*.db-shm
+*.db-wal
+
+# Installer output
+output/
+
+# Runtime config
+config.ini
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini

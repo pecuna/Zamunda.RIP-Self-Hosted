@@ -1,0 +1,16 @@
+[Unit]
+Description=ZamundaRIP - Вечният архив
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/opt/zamundarip
+ExecStart=/usr/bin/python3 run.py
+Environment=ZAMUNDA_HOST=127.0.0.1
+Environment=ZAMUNDA_PORT=8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
