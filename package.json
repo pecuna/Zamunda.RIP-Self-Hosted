@@ -1,7 +1,7 @@
 {
   "name": "zamundarip",
-  "version": "1.0.0",
-  "description": "Zamunda.RIP Desktop App — offline archive of Zamunda, ArenaBG and Zelka",
+  "version": "2.0.0",
+  "description": "Zamunda.RIP Desktop App \u2014 offline archive of Zamunda, ArenaBG and Zelka",
   "author": "Necrosis",
   "license": "GPL-3.0",
   "main": "index.js",
